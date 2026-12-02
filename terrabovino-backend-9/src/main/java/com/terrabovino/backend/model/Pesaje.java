@@ -1,0 +1,43 @@
+package com.terrabovino.backend.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "pesajes")
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class Pesaje {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "bovino_id", nullable = false)
+    private Bovino bovino;
+
+    @Column(name = "fecha_pesaje", nullable = false)
+    private LocalDate fechaPesaje;
+
+    @Column(name = "peso_kg", nullable = false, precision = 6, scale = 2)
+    private BigDecimal pesoKg;
+
+    @Column(name = "ganancia_diaria_g", precision = 6, scale = 2)
+    private BigDecimal gananciaDiariaG;
+
+    @Column(columnDefinition = "TEXT")
+    private String observaciones;
+
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+    }
+}
